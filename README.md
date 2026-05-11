@@ -1,6 +1,6 @@
 # AI-PACS: A Self-Supervised 3D Visualization Platform for Radiolucent Foreign Body Aspiration
 
-[![Paper](https://img.shields.io/badge/npj_Digital_Medicine-v12-blue)](https://doi.org/10.1038/s41746-025-00647-x) 
+[![Paper]() 
 [![GitHub](https://img.shields.io/badge/GitHub-LeJEPA3D_CT-181717?logo=github)](https://github.com/ZheChen1999/LeJEPA3D_CT)
 [![License: CC BY](https://img.shields.io/badge/License-CC_BY-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
@@ -71,12 +71,4 @@ Anomaly Scoring: Compute the $L_2$ norm score via the frozen LeJEPA encoder.
 Localization: The system automatically completes S1-S10 regional registration and reporting.
 
 ## 📝 Citation
-If this project is helpful to your research, please cite our paper:
-Code snippet@article{Liu2025AIPACS,
-  title={A PACS-Integrated Artificial Intelligence Platform for Visualizing Radiolucent Foreign Body Aspiration},
-  author={Liu, Xiaofan and Chen, Zhe and Ni, Jixiang and Hu, Yi and Wang, Yihua and others},
-  journal={npj Digital Medicine},
-  volume={12},
-  year={2025},
-  publisher={Nature Publishing Group}
-}
+If this project is helpful to your research, please star our project.
