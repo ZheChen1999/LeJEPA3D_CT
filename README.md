@@ -1,140 +1,82 @@
-# LeJEPA
-**Lean Joint-Embedding Predictive Architecture (LeJEPA): Provable and Scalable Self-Supervised Learning Without the Heuristics**
-[GitHub Repository](https://github.com/rbalestr-lab/lejepa)  
-[arXiv:2511.08544](https://arxiv.org/abs/2511.08544)
+# AI-PACS: A Self-Supervised 3D Visualization Platform for Radiolucent Foreign Body Aspiration
+
+[![Paper](https://img.shields.io/badge/npj_Digital_Medicine-v12-blue)](https://doi.org/10.1038/s41746-025-00647-x) 
+[![GitHub](https://img.shields.io/badge/GitHub-LeJEPA3D_CT-181717?logo=github)](https://github.com/ZheChen1999/LeJEPA3D_CT)
+[![License: CC BY](https://img.shields.io/badge/License-CC_BY-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+
 ---
 
-Rush to our [minimal working example](MINIMAL.md) to see a full-fledge working example (ViT, inet).
+**AI-PACS** is a self-supervised 3D anomaly detection and visualization platform specifically designed to identify occult **radiolucent foreign body aspiration (FBA)** in adult CT scans. By introducing the **LeJEPA** (Lean Joint-Embedding Predictive Architecture) and **SIGReg** (Sketched Isotropic Gaussian Regularization) techniques, this project transforms foreign body detection from a traditional "black-box" classification into precise 3D spatial anatomical localization.
 
-## Demo
+## 📺 Demo & Visualization
 
-<img src="eval/output1.gif" controls width="400">
-<img src="eval/output2.gif" controls width="400">
-<img src="eval/output3.gif" controls width="400">
-<table>
-  <tr>
-    <td><img src="eval/n01818515_919_original.png" width="200"/></td>
-    <td><img src="eval/n01818515_919_pca.png" width="200"/></td>
-  </tr>
-  <tr>
-    <td><img src="eval/n01818515_14304_original.png" width="200"/></td>
-    <td><img src="eval/n01818515_14304_pca.png" width="200"/></td>
-  </tr>
-</table>
+| **3D Airway Heatmap** | **Multi-Planar Localization** |
+|:---:|:---:|
+| ![Heatmap Demo](https://raw.githubusercontent.com/ZheChen1999/LeJEPA3D_CT/main/eval/heatmap_demo.gif) | ![Localization Demo](https://raw.githubusercontent.com/ZheChen1999/LeJEPA3D_CT/main/eval/localization_demo.gif) |
 
-| shots | model                  | params | pretrain | epochs | DTD      | aircr.   | cars     | cifar10  | cifar100 | flowers102 | food     | pets     | avg.    |
-|-------|------------------------|--------|----------|--------|----------|----------|----------|----------|----------|------------|----------|----------|---------|
-| 1     | LeJEPA ViT-L           | 304M   | IN-1K    | 100    | **33.21**| 9.37     | 3.40     | 51.65    | 27.01    | 48.53      | 17.14    | 46.11    | 29.55   |
-| 1     | LeJEPA ConvNeXtV2-H    | 660M   | IN-1K    | 100    | 32.15    | 8.07     | 4.28     | 50.95    | **31.48**| **48.74**  | **17.95**| **58.98**| **31.58**|
-| 1     | I-JEPA ViT-H           | 632M   | IN-1K    | 300    | 27.71    | **9.86** | **4.33** | **56.52**| 30.58    | 44.69      | 14.53    | 53.38    | 30.20   |
-| 10    | LeJEPA ViT-L           | 304M   | IN-1K    | 100    | **64.72**| **35.25**| 22.25    | 85.15    | 59.77    | **92.53**  | **50.90**| 77.00    | **60.95**|
-| 10    | LeJEPA ConvNeXtV2-H    | 660M   | IN-1K    | 100    | 61.84    | 30.67    | **24.46**| 85.74    | 63.29    | 91.78      | 49.32    | 78.53    | 60.70   |
-| 10    | I-JEPA ViT-H           | 632M   | IN-1K    | 300    | 57.68    | 33.82    | 21.96    | **88.77**| **66.42**| 88.24      | 43.97    | **83.23**| 60.51   |
-| all   | LeJEPA ViT-L           | 304M   | IN-1K    | 100    | **78.30**| 57.01    | **57.28**| 96.50    | 83.71    | **91.21**  | **82.05**| 89.74    | **79.48**|
-| all   | LeJEPA ConvNeXtV2-H    | 660M   | IN-1K    | 100    | 76.60    | 52.99    | 54.88    | 96.15    | 81.34    | 91.11      | 77.64    | 89.76    | 77.56   |
-| all   | I-JEPA ViT-H           | 632M   | IN-1K    | 300    | 73.32    | **56.61**| 54.47    | **97.54**| **86.42**| 86.47      | 81.02    | **92.11**| 78.50   |
+The AI-PACS platform renders real-time 3D voxel heatmaps from anomaly scores and automatically generates localization reports based on the standard bronchial nomenclature (S1–S10).
 
-## Overview
-LeJEPA is a lean, scalable, and theoretically grounded framework for self-supervised representation learning, based on Joint-Embedding Predictive Architectures (JEPAs). LeJEPA introduces **Sketched Isotropic Gaussian Regularization (SIGReg)**, a novel objective that constrains learned embeddings to an optimal isotropic Gaussian distribution, minimizing downstream prediction risk.
-**Key Features:**
-- Single trade-off hyperparameter
-- Linear time and memory complexity
-- Stable training across architectures and domains
-- Heuristics-free implementation (no stop-gradient, teacher–student, or schedulers)
-- Distributed training-friendly codebase (~50 lines of core code)
-- State-of-the-art results across 10+ datasets and 60+ architectures
----
+## 📊 Clinical Benchmarks
 
-## GOTO hyperparameters
+### 1. Human-AI Comparison: AI-PACS vs. Expert Radiologists
+In a highly challenging validation set (n=35), AI-PACS significantly improved the detection rate of occult radiolucent objects.
 
+| Metric | Manual Radiologist Review | **AI-PACS Platform** | Absolute Improvement |
+| :--- | :--- | :--- | :--- |
+| **Sensitivity** | 18.8% | **56.3%** | **+37.5% (P < 0.05)** |
+| **Specificity** | 63.2% | **78.9%** | **+15.7%** |
+| **Accuracy** | 42.9% | **68.6%** | **+25.7% (P < 0.05)** |
 
-Our data augmentation strategy follows a multi-crop approach inspired by DINO, where we generate multiple views of each image at different scales to encourage the model to learn both global semantic information and local fine-grained features.
+### 2. Comparison Across Learning Paradigms (Independent Cohort)
+| Model | Accuracy | Sensitivity | Specificity | F1-Score |
+| :--- | :---: | :---: | :---: | :---: |
+| **Full AI-PACS (LeJEPA)** | **75.7%** | **64.3%** | **81.5%** | **51.4%** |
+| 3D ResNet-18 (Supervised) | 69.1% | 57.3% | 74.2% | 44.4% |
+| 3D DAE (Generative) | 67.8% | 61.4% | 72.1% | 43.1% |
 
-### Data augmentation and views
+## 🧠 Technical Overview
 
-Each training image is augmented to produce **2 global views** and **6 local views** with different spatial scales but the same set of color and geometric transformations:
-| **Global Views** | **Local Views** |
-|------------------|-----------------|
-| **RandomResizedCrop**<br>- Resolution: 224x224<br>- Scale: (0.3, 1.0)<br>- Covers 30-100% of the image | **RandomResizedCrop**<br>- Resolution: 98x98<br>- Scale: (0.05, 0.3)<br>- Covers 5-30% of the image |
-| **RandomHorizontalFlip** (p=0.5) | **RandomHorizontalFlip** (p=0.5) |
-| **ColorJitter** (p=0.8)<br>- Brightness: 0.4<br>- Contrast: 0.4<br>- Saturation: 0.2<br>- Hue: 0.1 | **ColorJitter** (p=0.8)<br>- Brightness: 0.4<br>- Contrast: 0.4<br>- Saturation: 0.2<br>- Hue: 0.1 |
-| **RandomGrayscale** (p=0.2) | **RandomGrayscale** (p=0.2) |
-| **GaussianBlur** (p=0.5) | **GaussianBlur** (p=0.5) |
-| **RandomSolarize** (p=0.2, threshold=128) | **RandomSolarize** (p=0.2, threshold=128) |
-| **Normalization** (mean, std) | **Normalization** (mean, std) |
+AI-PACS builds a "Healthy Airway Manifold" through self-supervised learning, enabling detection without the need for labeled foreign body datasets.
 
+### Key Highlights:
+- **SIGReg Regularization**: Uses variance and covariance constraints to collapse normal airway features into a standard isotropic Gaussian hypersphere $N(0, I)$. Foreign bodies, being unable to be contracted, manifest as statistical **outliers**.
+- **Pathological Invariance**: Pre-trained on 804 unlabeled CT scans, allowing the model to automatically filter out structural noise from chronic diseases (e.g., inflammation, bronchiectasis), thereby reducing false positives.
+- **Virtual Bronchoscopy Navigation**: Provides 3D path guidance from the trachea to the lesion, assisting surgeons in pre-operative digital rehearsals.
 
-The key difference between global and local views is the **cropping scale**: global views capture larger portions of the image to learn high-level semantics, while local views focus on smaller regions to learn fine-grained local patterns. All other augmentations are applied identically to both view types to ensure consistency in the learned representations.
-### Training Configuration
-We use the **AdamW optimizer** for all models and datasets with the following hyperparameters:
-- **Learning Rate**: `5e-4` (good starting point)
-- **Weight Decay**: 
-  - `5e-2` for Vision Transformers (ViT)
-  - `5e-4` for ResNets
-- **Precision**: All training is performed using **bfloat16 (bf16)** mixed precision
-- **Learning Rate Schedule**: Linear warmup with cosine annealing decay
-  - Final learning rate: `initial_lr / 1000`
-## Linear Probe Evaluation
-For linear probe evaluation, we use the following configuration across all models (ours and baselines):
-- **Feature Extraction**: Concatenation of the **CLS token from the last two layers**
-  - For ViT models without CLS token, we average all patch tokens (standard practice)
-- **Normalization**: We apply **LayerNorm** or **BatchNorm** on the concatenated CLS tokens
-  - Following DINO, we found this improves linear probe performance in some settings
-  - No clear difference observed between LayerNorm and BatchNorm, so we used LayerNorm consistently
-- **Optimizer**: **AdamW** (no significant difference found with SGD)
-- **Weight Decay**: `1e-6` (very small)
-- **Learning Rate Schedule**: Same as pre-training (linear warmup with cosine annealing)
+## 🧪 Ablation Study
+We verified the robustness of the system by systematically removing core modules:
+- **w/o Anatomical Mask**: Performance was hampered by background noise from lung parenchyma and vessels, dropping specificity to 79.2%.
+- **w/o SIGReg Loss**: The lack of geometric manifold constraints resulted in blurred decision boundaries, causing the F1-Score to drop to 50.2%.
 
+## 🚀 Quick Start
 
-## Installation
-LeJEPA is built on [PyTorch](https://pytorch.org/) and standard scientific Python libraries (e.g., NumPy). For rapid experimentation, we provide a pretraining skeleton script using `stable_pretraining`, a PyTorch Lightning wrapper. The core SIGReg loss can be integrated into any pretraining codebase.
-**Requirements:**
-- Python ≥ 3.8
-- PyTorch ≥ 1.10
-- NumPy
-- (Optional) `stable_pretraining` for provided training scripts
-**Install via pip:**
+### Installation
 ```bash
-pip install lejepa
+git clone [https://github.com/ZheChen1999/LeJEPA3D_CT.git](https://github.com/ZheChen1999/LeJEPA3D_CT.git)
+cd LeJEPA3D_CT
+pip install -r requirements.txt
 ```
 
-## Quick Start: Using SIGReg
+## Hyperparameters
+**Optimizer:**
+AdamW (Learning Rate: 1e-4)
+Augmentation: 3D Random Crop & Gaussian BlurLoss 
+Function: SIGReg + MSE
+Hardware: NVIDIA RTX A5000 (Recommended VRAM ≥ 24GB)
 
-LeJEPA provides a variety of univariate and multivariate statistical tests for regularizing embeddings. Here is a minimal example using the SIGReg loss:
-```
-import lejepa
+**Inference Workflow**
+Standardization: Resample NIfTI images to 1.0mm³ isotropic resolution.Airway 
+Extraction: Invoke 3D U-Net to automatically extract the tracheobronchial tree mask.
+Anomaly Scoring: Compute the $L_2$ norm score via the frozen LeJEPA encoder.
+Localization: The system automatically completes S1-S10 regional registration and reporting.
 
-# Choose a univariate test (Epps-Pulley in this example)
-univariate_test = lejepa.univariate.EppsPulley(num_points=17)
-
-# Create the multivariate slicing test
-loss_fn = lejepa.multivariate.SlicingUnivariateTest(
-    univariate_test=univariate_test, 
-    num_slices=1024
-)
-
-# Compute the loss (embeddings: [num_samples, num_dims])
-loss = loss_fn(embeddings)
-loss.backward()
-```
-
-
-## Citation
-If you use LeJEPA in your research, please cite:
-
-```
-@misc{balestriero2025lejepaprovablescalableselfsupervised,
-      title={LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics}, 
-      author={Randall Balestriero and Yann LeCun},
-      year={2025},
-      eprint={2511.08544},
-      archivePrefix={arXiv},
-      primaryClass={cs.LG},
-      url={https://arxiv.org/abs/2511.08544}, 
+## 📝 Citation
+If this project is helpful to your research, please cite our paper:
+Code snippet@article{Liu2025AIPACS,
+  title={A PACS-Integrated Artificial Intelligence Platform for Visualizing Radiolucent Foreign Body Aspiration},
+  author={Liu, Xiaofan and Chen, Zhe and Ni, Jixiang and Hu, Yi and Wang, Yihua and others},
+  journal={npj Digital Medicine},
+  volume={12},
+  year={2025},
+  publisher={Nature Publishing Group}
 }
-```
-
-## Contact & Contributions
-We welcome issues, feature requests, and pull requests!
-For questions or collaborations, please contact rbalestr@brown.edu
-
